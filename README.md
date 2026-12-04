@@ -41,6 +41,8 @@ python3 -m http.server 8080
 
 On the login screen, **any password continues**—it’s a visual state, not real auth.
 
+**Concepts & decision** (wireframes + rationale): [`/concepts-decision/`](concepts-decision/) — e.g. `http://localhost:8080/concepts-decision/` when serving locally.
+
 ---
 
 ## The story you’re walking through
@@ -118,6 +120,8 @@ Hero photography on the login screen: [Planet Volumes](https://unsplash.com) (Un
 ```
 aurelia/
 ├── index.html      # entire experience (HTML, CSS, JS)
+├── concepts-decision/
+│   └── index.html  # Enter case · explore / decide / execute write-up
 ├── og.jpg          # Open Graph / social preview (1024×576)
 ├── favicon.png     # app icon (512×512)
 ├── logo/           # brand marks
