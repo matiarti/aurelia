@@ -163,18 +163,22 @@ h2.hd em{font-style:normal;color:var(--amberText)}
 .dock.min .row>*:not(.tg):not(.x){display:none}.dock.min .row{padding:8px 8px 8px 14px}
 .dock .ex{display:none;border-top:1px solid rgba(255,255,255,.12);padding:8px 8px 8px 14px;flex-wrap:wrap;gap:6px;align-items:center}
 .dock .ex.on{display:flex}.dock.min .ex{display:none!important}
+.dock .dtrack{max-width:100%}
 @media(max-width:700px){
-.dock{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0);touch-action:manipulation}
-.dock.min{left:auto;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0));width:auto;border-radius:16px;padding-bottom:0;box-shadow:0 8px 24px rgba(0,0,0,.32)}
-.dock .row{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;padding:10px 12px max(10px,env(safe-area-inset-bottom,0))}
-.dock.min .row{overflow:visible;padding:8px 10px}
-.dock .row::-webkit-scrollbar{display:none}
+.dock{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0);overflow:hidden}
+.dock.min{left:auto;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0));width:auto;max-width:calc(100vw - 20px);border-radius:16px;padding-bottom:0;box-shadow:0 8px 24px rgba(0,0,0,.32);overflow:visible}
+.dock .dtrack{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.dock.min .dtrack{overflow:visible}
+.dock .dtrack::-webkit-scrollbar{display:none}
+.dock .row{flex-wrap:nowrap;width:max-content;min-width:100%;gap:8px;padding:10px 16px max(10px,env(safe-area-inset-bottom,0));box-sizing:border-box}
+.dock.min .row{width:auto;min-width:0;padding:8px 10px}
+.dock .row>* ,.dock .row .seg{flex-shrink:0}
 .dock button,.dock .seg button{min-height:44px;height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .dock .seg button{min-height:40px;height:40px}
 .dock .tg{margin-right:2px}
 .dock .sep{display:none}
 .dock .menu{left:12px;right:12px;transform:none;width:auto;grid-template-columns:1fr;bottom:calc(100% + 6px);max-height:min(56vh,420px)}
-.dock .sel{max-width:min(42vw,168px)}
+.dock .sel{max-width:none}
 }
 </style>
 <style>
@@ -188,7 +192,7 @@ h2.hd em{font-style:normal;color:var(--amberText)}
 .db{flex:1;overflow:auto;padding:14px 5px 5px;margin:0 -5px}
 .df{display:flex;gap:12px;padding-top:12px}
 .db .qi{margin-bottom:12px}.db textarea{background:var(--surface);color:var(--ink);width:100%;min-height:140px;padding:14px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--edge);font:inherit;resize:vertical;outline:none}.db textarea:focus{box-shadow:inset 0 0 0 1px var(--edge)}
-.dock{overflow:visible}.dock .row{position:relative}
+.dock{overflow:visible}.dock .dtrack{position:relative}.dock .row{position:relative}
 .dock .sel{background:rgba(255,255,255,.14);color:#fff}
 .dock .menu{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);bottom:calc(100% + 8px);background:#111;border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(210px,1fr));gap:6px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-height:60vh;overflow:auto}
 .dock .menu button{height:auto;padding:8px 12px;border-radius:8px;text-align:left;background:none;font-size:13px}.dock .menu button:hover{background:rgba(255,255,255,.1)}.dock .menu button.on{background:#fff;color:#000}
@@ -357,7 +361,7 @@ h2.hd{font-size:34px;line-height:1.14;letter-spacing:-.005em}
 .gf{border-bottom:0;padding-bottom:12px}
 </style>
 <div class="toast" id="toast" role="status" hidden></div>
-<div class="dock" id="dock" role="region" aria-label="Prototype controls"><div class="row" id="drow"></div></div>
+<div class="dock" id="dock" role="region" aria-label="Prototype controls"><div class="dtrack"><div class="row" id="drow"></div></div></div>
 
 <style id="prem">
 /* ===== Premium pass: warm stone palette, quieter surfaces, slower motion ===== */
