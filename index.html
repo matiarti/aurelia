@@ -621,7 +621,7 @@ var SCV={},SCN=[];
 G.forEach(function(g){g[1].forEach(function(x){SCV[x[0]]=x[2];SCN.push({id:x[0],l:x[1],v:x[2],f:x[3],g:g[0]})})});SCV.main='discover';SCV.r1=SCV.r2=SCV.r3='continue';SCV.s3='continue';
 window.__G=G})();
 function scLabel(){var x=SCN.filter(function(n){return n.id===S.scId})[0];return x?x.l:'Main flow'}
-function applySc(id){if(id==='auth'){try{sessionStorage.removeItem('aurelia-auth')}catch(e){}S.menu=false;closeDrawer();var pi=$('#lp');if(pi)pi.value='';setLocked(true);renderDock();return}var x=SCN.filter(function(n){return n.id===id})[0];S.scId=id;
+function applySc(id){if(id==='auth'){S.menu=false;closeDrawer();var pi=$('#lp');if(pi)pi.value='';setLocked(true);renderDock();return}var x=SCN.filter(function(n){return n.id===id})[0];S.scId=id;
  var keep=S.note;S.stage=0;S.outcome=null;S.sc=null;S.guestQ=null;S.gs='msg';
  if(id!=='main'){S.sc=id;x.f()}
  if(id==='main'){S.note=null;S.extra=[]}
@@ -748,10 +748,10 @@ function renderGuest(){
 /* ---------- login ---------- */
 function sha(s){if(!(window.crypto&&crypto.subtle))return Promise.resolve(null);return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return [].slice.call(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
 function setLocked(l){document.body.classList.toggle('locked',l);$('#login').hidden=!l;var w=$('.wrap'),d=$('#dock');[w,d].forEach(function(x){if(x){if(l)x.setAttribute('inert','');else x.removeAttribute('inert')}});if(l)setTimeout(function(){$('#lp').focus()},50)}
-(function(){var ok=false;try{ok=sessionStorage.getItem('aurelia-auth')==='1'}catch(e){}setLocked(false);
+(function(){setLocked(true);
  $('#lv').onclick=function(){var i=$('#lp'),s=i.type==='password';i.type=s?'text':'password';this.textContent=s?'Hide':'Show';this.setAttribute('aria-pressed',s);this.setAttribute('aria-label',s?'Hide password':'Show password')};
- $('#lf').onsubmit=function(e){e.preventDefault();var v=$('#lp').value;var err=$('#lerr'),inp=$('#lp');
-  try{sessionStorage.setItem('aurelia-auth','1')}catch(x){}err.innerHTML='';inp.setAttribute('aria-invalid','false');setLocked(false);show(location.hash.slice(1))}})();
+ $('#lf').onsubmit=function(e){e.preventDefault();var err=$('#lerr'),inp=$('#lp');
+  err.innerHTML='';inp.setAttribute('aria-invalid','false');setLocked(false);show(location.hash.slice(1)||'discover')}})();
 
 /* ---------- device (desk in a phone), toast, new request ---------- */
 var DEVST=null;
