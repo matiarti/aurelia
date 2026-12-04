@@ -84,7 +84,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
  <div class="home" id="home" role="region" aria-label="Today"><h1 id="ht"></h1><button class="btn o" id="nw" type="button"><span class="lb">New</span> <span aria-hidden="true">+</span></button></div>
  <main class="gstage" id="guest" hidden aria-label="Guest app preview"></main>
  <main class="shell"><aside class="card" id="rail" aria-label="Queue"></aside><div class="stack" id="right" tabindex="-1"></div></main>
- <nav class="btab" id="btab" aria-label="Sections"><button type="button" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span class="l">Desk</span><i class="bd" id="bd" aria-hidden="true"></i></button><button type="button" aria-disabled="true" title="Not part of this prototype"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.8c2 .6 3.4 2.4 3.8 5"/></svg><span class="l">Guests</span></button><button type="button" aria-disabled="true" title="Not part of this prototype"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M5 17l-1-6 4 1 4-6 2 .5-2 5.5 6 1.5a2 2 0 0 1-.5 4"/></svg><span class="l">Arrivals</span></button><button type="button" aria-disabled="true" title="Not part of this prototype"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg><span class="l">Providers</span></button></nav>
+ <nav class="btab" id="btab" aria-label="Sections"><button type="button" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span class="l">Desk</span><i class="bd" id="bd" aria-hidden="true"></i></button><button type="button" aria-disabled="true" title="Not part of this prototype"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.8c2 .6 3.4 2.4 3.8 5"/></svg><span class="l">Guests</span></button><button type="button" aria-disabled="true" title="Not part of this prototype"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M5 17l-1-6 4 1 4-6 2 .5-2 5.5 6 1.5a2 2 0 0 1-.5 4"/></svg><span class="l">Arrivals</span></button><button type="button" aria-disabled="true" title="Not part of this prototype"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg><span class="l">Providers</span></button><button type="button" id="bproto" aria-haspopup="dialog" aria-expanded="false" title="Prototype controls"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="l">Prototype</span></button></nav>
  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 </div>
 
@@ -163,23 +163,6 @@ h2.hd em{font-style:normal;color:var(--amberText)}
 .dock.min .row>*:not(.tg):not(.x){display:none}.dock.min .row{padding:8px 8px 8px 14px}
 .dock .ex{display:none;border-top:1px solid rgba(255,255,255,.12);padding:8px 8px 8px 14px;flex-wrap:wrap;gap:6px;align-items:center}
 .dock .ex.on{display:flex}.dock.min .ex{display:none!important}
-.dock .dtrack{max-width:100%}
-@media(max-width:700px){
-.dock{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0);overflow:hidden}
-.dock.min{left:auto;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0));width:auto;max-width:calc(100vw - 20px);border-radius:16px;padding-bottom:0;box-shadow:0 8px 24px rgba(0,0,0,.32);overflow:visible}
-.dock .dtrack{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
-.dock.min .dtrack{overflow:visible}
-.dock .dtrack::-webkit-scrollbar{display:none}
-.dock .row{flex-wrap:nowrap;width:max-content;min-width:100%;gap:8px;padding:10px 16px max(10px,env(safe-area-inset-bottom,0));box-sizing:border-box}
-.dock.min .row{width:auto;min-width:0;padding:8px 10px}
-.dock .row>* ,.dock .row .seg{flex-shrink:0}
-.dock button,.dock .seg button{min-height:44px;height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.dock .seg button{min-height:40px;height:40px}
-.dock .tg{margin-right:2px}
-.dock .sep{display:none}
-.dock .menu{left:12px;right:12px;transform:none;width:auto;grid-template-columns:1fr;bottom:calc(100% + 6px);max-height:min(56vh,420px)}
-.dock .sel{max-width:none}
-}
 </style>
 <style>
 .drw{position:fixed;inset:0;z-index:40;pointer-events:none}
@@ -192,7 +175,7 @@ h2.hd em{font-style:normal;color:var(--amberText)}
 .db{flex:1;overflow:auto;padding:14px 5px 5px;margin:0 -5px}
 .df{display:flex;gap:12px;padding-top:12px}
 .db .qi{margin-bottom:12px}.db textarea{background:var(--surface);color:var(--ink);width:100%;min-height:140px;padding:14px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--edge);font:inherit;resize:vertical;outline:none}.db textarea:focus{box-shadow:inset 0 0 0 1px var(--edge)}
-.dock{overflow:visible}.dock .dtrack{position:relative}.dock .row{position:relative}
+.dock{overflow:visible}.dock .row{position:relative}
 .dock .sel{background:rgba(255,255,255,.14);color:#fff}
 .dock .menu{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);bottom:calc(100% + 8px);background:#111;border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(210px,1fr));gap:6px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-height:60vh;overflow:auto}
 .dock .menu button{height:auto;padding:8px 12px;border-radius:8px;text-align:left;background:none;font-size:13px}.dock .menu button:hover{background:rgba(255,255,255,.1)}.dock .menu button.on{background:#fff;color:#000}
@@ -348,8 +331,24 @@ h2.hd{font-size:34px;line-height:1.14;letter-spacing:-.005em}
  .btab button[aria-current=page]{background:var(--ink);color:var(--surface);padding:0 18px}
  .btab .bd{position:absolute;top:3px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--cta);color:#fff;font-style:normal;font-size:10px;font-weight:600;line-height:16px;text-align:center}
  .btab .bd:empty{display:none}
+ .dock{display:none!important}
+ .btab #bproto[aria-expanded=true]{background:var(--ink);color:var(--surface);padding:0 14px}
 }
 @media(max-width:700px){.wrap{padding:12px 14px 20px}}
+.pform{display:grid;gap:18px}
+.pform .pnote{margin:0;font-size:13px;color:var(--mute)}
+.pf{display:grid;gap:10px}
+.psteps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ptab,.popt{width:100%;text-align:left;padding:12px 10px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--hair);font-size:12px;font-weight:500;color:var(--ink);line-height:1.25}
+.ptab.on,.popt.on{box-shadow:inset 0 0 0 1px var(--ink);background:var(--soft)}
+.pseg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair)}
+.pseg button{flex:1;height:44px;border-radius:999px;font-size:13px;font-weight:500;color:var(--mute)}
+.pseg button.on{background:var(--ink);color:var(--surface)}
+.psc{display:grid;gap:6px;max-height:min(36vh,260px);overflow:auto;-webkit-overflow-scrolling:touch}
+.pmg{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+.pmg:first-child{margin-top:0}
+.popt{font-weight:400;font-size:14px}
+.pform .prs{width:100%;justify-content:center;height:46px;margin-top:4px}
 /* guest app extras */
 .ghero{height:150px;border-radius:16px;background:var(--hero) center 62%/cover;margin-bottom:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .gempty{padding:26px 4px}
@@ -361,7 +360,7 @@ h2.hd{font-size:34px;line-height:1.14;letter-spacing:-.005em}
 .gf{border-bottom:0;padding-bottom:12px}
 </style>
 <div class="toast" id="toast" role="status" hidden></div>
-<div class="dock" id="dock" role="region" aria-label="Prototype controls"><div class="dtrack"><div class="row" id="drow"></div></div></div>
+<div class="dock" id="dock" role="region" aria-label="Prototype controls"><div class="row" id="drow"></div></div>
 
 <style id="prem">
 /* ===== Premium pass: warm stone palette, quieter surfaces, slower motion ===== */
@@ -492,7 +491,7 @@ h2.hd{font-size:32px;line-height:1.15;letter-spacing:-.015em}
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
-var S={view:'discover',note:null,variant:0,stage:0,outcome:null,extra:[],saved:true,editing:false,min:typeof matchMedia!=='undefined'&&matchMedia('(max-width:700px)').matches};
+var S={view:'discover',note:null,variant:0,stage:0,outcome:null,extra:[],saved:true,editing:false,min:false};
 var ORIG="Dear James and Eleanor, welcome on Friday. Your transfer and Saturday dinner are confirmed. For Sunday’s sunset, we can arrange a private cruise at €1,400, or a shared one at €700.";
 var UPD=["Dear James and Eleanor, welcome on Friday. Your transfer and Saturday dinner are confirmed.<br><br><mark>For your tenth anniversary on Sunday,</mark> we would love to arrange a private sunset cruise at €1,400, a little above your budget. <mark>Please reply to confirm.</mark> A shared cruise at €700 is also available.",
 "Dear James and Eleanor, welcome. Your transfer and Saturday dinner are confirmed. For your anniversary on Sunday: a private sunset cruise, €1,400. Reply “yes” and we will book it. A shared cruise at €700 is there if you prefer.",
@@ -644,22 +643,37 @@ function applySc(id){if(id==='auth'){S.menu=false;closeDrawer();var pi=$('#lp');
  if(id!=='main'){S.sc=id;x.f()}
  if(id==='main'){S.note=null;S.extra=[]}
  S.menu=false;go(x.v);if(location.hash==='#'+x.v)show(x.v)}
+function bindDockControls(root,opts){
+ if(!root)return;
+ opts=opts||{};
+ function end(){if(opts.closeOnNav)closeDrawer()}
+ root.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){S.sc=null;S.scId=null;S.menu=false;end();go(b.dataset.v)}});
+ root.querySelectorAll('[data-sc]').forEach(function(b){b.onclick=function(){S.menu=false;end();applySc(b.dataset.sc)}});
+ root.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){S.dev=b.dataset.d;S.menu=false;end();show(S.view)}});
+ root.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){S.who=b.dataset.w;S.menu=false;end();show(S.view)}});
+ var rs=root.querySelector('#rs')||root.querySelector('[data-rs]');
+ if(rs)rs.onclick=function(){S={view:'discover',note:null,variant:0,stage:0,outcome:null,extra:[],saved:true,editing:false,min:S.min,who:S.who,dev:S.dev};closeDrawer();go('discover');renderDock()}}
+function protoPanelHtml(){
+ var V=[['discover','Discover'],['intervene','Intervene'],['continue','Continue']];
+ var steps=V.map(function(v,i){return '<button type="button" data-v="'+v[0]+'" class="ptab'+(S.view===v[0]?' on':'')+'">'+(i+1)+' · '+v[1]+'</button>'}).join('');
+ var dev=S.who==='guest'?'':'<div class="pf"><span class="eb">Device</span><div class="pseg" role="group" aria-label="Device"><button type="button" data-d="desktop" class="'+(S.dev==='mobile'?'':'on')+'">Desktop</button><button type="button" data-d="mobile" class="'+(S.dev==='mobile'?'on':'')+'">Mobile</button></div></div>';
+ var sc=window.__G.map(function(g){return '<div class="pmg">'+g[0]+'</div>'+g[1].map(function(x){return '<button type="button" class="popt'+(S.scId===x[0]||(!S.scId&&x[0]==='main')?' on':'')+'" data-sc="'+x[0]+'">'+x[1]+'</button>'}).join('')}).join('');
+ return '<div class="pform"><p class="pnote">Presenter controls — not part of the product UI.</p><div class="pf"><span class="eb">Step</span><div class="psteps" role="group" aria-label="Prototype step">'+steps+'</div></div><div class="pf"><span class="eb">View as</span><div class="pseg" role="group" aria-label="View as"><button type="button" data-w="desk" class="'+(S.who==='guest'?'':'on')+'">Desk</button><button type="button" data-w="guest" class="'+(S.who==='guest'?'on':'')+'">Guest app</button></div></div>'+dev+'<div class="pf"><span class="eb">Scenario</span><div class="psc">'+sc+'</div></div><button type="button" class="btn o prs" data-rs>Restart flow</button></div>'}
+function openProtoPanel(){
+ drawer('Prototype',protoPanelHtml(),[{o:1,l:'Close',arrow:false}],function(d){bindDockControls(d.querySelector('.pform'),{closeOnNav:true})});
+ var bp=$('#bproto');if(bp)bp.setAttribute('aria-expanded','true')}
 function renderDock(){
  var V=[['discover','Discover'],['intervene','Intervene'],['continue','Continue']];
  $('#dock').classList.toggle('min',S.min);
  var menu='';
  if(S.menu){menu='<div class="menu">'+window.__G.map(function(g){return '<div class="mc"><div class="mg">'+g[0]+'</div>'+g[1].map(function(x){return '<button data-sc="'+x[0]+'" class="'+(S.scId===x[0]||(!S.scId&&x[0]==='main')?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'}).join('')+'</div>'}
  $('#drow').innerHTML=menu+'<span class="tg">Prototype</span>'+V.map(function(v,i){return '<button data-v="'+v[0]+'" class="'+(S.view===v[0]?'on':'')+'">'+(i+1)+' · '+v[1]+'</button>'}).join('')+'<span class="sep"></span><span class="seg" role="group" aria-label="View as"><button data-w="desk" class="'+(S.who==='guest'?'':'on')+'" aria-pressed="'+(S.who!=='guest')+'">Desk</button><button data-w="guest" class="'+(S.who==='guest'?'on':'')+'" aria-pressed="'+(S.who==='guest')+'">Guest app</button></span><span class="sep"></span>'+(S.who==='guest'?'':'<span class="seg" role="group" aria-label="Device"><button data-d="desktop" class="'+(S.dev==='mobile'?'':'on')+'" aria-pressed="'+(S.dev!=='mobile')+'">Desktop</button><button data-d="mobile" class="'+(S.dev==='mobile'?'on':'')+'" aria-pressed="'+(S.dev==='mobile')+'">Mobile</button></span><span class="sep"></span>')+'<button id="sb" class="sel">'+scLabel()+' ▾</button><button id="rs">Restart</button><button class="x" id="mn" title="Collapse">'+(S.min?'+':'–')+'</button>';
- $('#drow').querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){S.sc=null;S.scId=null;S.menu=false;go(b.dataset.v)}});
- $('#drow').querySelectorAll('[data-sc]').forEach(function(b){b.onclick=function(){applySc(b.dataset.sc)}});
+ bindDockControls($('#drow'));
  $('#sb').onclick=function(){S.menu=!S.menu;renderDock()};
- $('#drow').querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){S.dev=b.dataset.d;S.menu=false;closeDrawer();show(S.view)}});
- $('#drow').querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){S.who=b.dataset.w;S.menu=false;closeDrawer();show(S.view)}});
- $('#rs').onclick=function(){S={view:'discover',note:null,variant:0,stage:0,outcome:null,extra:[],saved:true,editing:false,min:S.min,who:S.who,dev:S.dev};closeDrawer();go('discover');renderDock()};
  $('#mn').onclick=function(){S.min=!S.min;S.menu=false;renderDock()};
 }
 var LASTF=null;
-function closeDrawer(){var d=$('#drw');var was=d&&d.classList.contains('on');if(d)d.classList.remove('on');document.body.style.overflow='';if(was&&LASTF&&document.contains(LASTF)){try{LASTF.focus()}catch(e){}}LASTF=null}
+function closeDrawer(){var d=$('#drw');var was=d&&d.classList.contains('on');if(d)d.classList.remove('on');document.body.style.overflow='';var bp=$('#bproto');if(bp)bp.setAttribute('aria-expanded','false');if(was&&LASTF&&document.contains(LASTF)){try{LASTF.focus()}catch(e){}}LASTF=null}
 function drawer(title,body,acts,onOpen){
  var d=$('#drw');d.innerHTML='<div class="dsc" id="dsc"></div><div class="dp" role="dialog" aria-modal="true" aria-label="'+title+'"><div class="dh"><span>'+title+'</span><button id="dx" aria-label="Close">✕</button></div><div class="db">'+body+'</div><div class="df">'+acts.map(function(x,i){return '<button class="btn'+(x.o?' o':'')+'" data-a="'+i+'">'+x.l+(x.arrow===false?'':' <span>→</span>')+'</button>'}).join('')+'</div></div>';
  LASTF=document.activeElement;d.classList.toggle('mobsheet',(S.dev==='mobile'&&S.who!=='guest')||window.innerWidth<=700);d.classList.add('on');document.body.style.overflow='hidden';
@@ -796,6 +810,7 @@ function show(v){if(VIEWS.indexOf(v)<0)v='discover';if(S.pv!==v){S.gs='msg';S.gt
  renderDock();window.scrollTo(0,0);var lv=document.getElementById('live');if(lv)lv.textContent={discover:'Step 1: Discover and understand',intervene:'Step 2: Intervene',continue:'Step 3: Continue'}[v]||'';if(S.who==='guest')if(lv)lv.textContent='Guest app view. '+lv.textContent;
  closeDrawer(true)}
 window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+var bproto=$('#bproto');if(bproto)bproto.onclick=openProtoPanel;
 show(location.hash.slice(1));
 var th0=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';try{th0=localStorage.getItem('aurelia-theme')||th0}catch(e){}setTheme(th0);
 })();
