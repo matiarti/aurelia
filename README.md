@@ -118,9 +118,13 @@ Hero photography on the login screen: [Planet Volumes](https://unsplash.com) (Un
 ```
 aurelia/
 ├── index.html      # entire experience (HTML, CSS, JS)
+├── og.jpg          # Open Graph / social preview (1024×576)
+├── favicon.png     # app icon (512×512)
 ├── logo/           # brand marks
 └── README.md
 ```
+
+**Social preview:** Meta tags point at `https://matiarti.github.io/aurelia/` — enable [GitHub Pages](https://github.com/matiarti/aurelia/settings/pages) (deploy from `main`, root) so `og.jpg` and the prototype share cleanly on Slack, iMessage, LinkedIn, etc.
 
 ---
 
