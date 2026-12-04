@@ -128,7 +128,7 @@ aurelia/
 └── README.md
 ```
 
-**Social preview:** Meta tags point at `https://matiarti.github.io/aurelia/` — enable [GitHub Pages](https://github.com/matiarti/aurelia/settings/pages) (deploy from `main`, root) so `og.jpg` and the prototype share cleanly on Slack, iMessage, LinkedIn, etc.
+**Live site:** [aurelia-mati.vercel.app](https://aurelia-mati.vercel.app/) (Open Graph image at `/og.jpg`). After changing meta tags, refresh caches with [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) or Slack’s link unfurl if previews look stale.
 
 ---
 
