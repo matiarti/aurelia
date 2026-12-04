@@ -163,6 +163,19 @@ h2.hd em{font-style:normal;color:var(--amberText)}
 .dock.min .row>*:not(.tg):not(.x){display:none}.dock.min .row{padding:8px 8px 8px 14px}
 .dock .ex{display:none;border-top:1px solid rgba(255,255,255,.12);padding:8px 8px 8px 14px;flex-wrap:wrap;gap:6px;align-items:center}
 .dock .ex.on{display:flex}.dock.min .ex{display:none!important}
+@media(max-width:700px){
+.dock{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0);touch-action:manipulation}
+.dock.min{left:auto;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0));width:auto;border-radius:16px;padding-bottom:0;box-shadow:0 8px 24px rgba(0,0,0,.32)}
+.dock .row{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;padding:10px 12px max(10px,env(safe-area-inset-bottom,0))}
+.dock.min .row{overflow:visible;padding:8px 10px}
+.dock .row::-webkit-scrollbar{display:none}
+.dock button,.dock .seg button{min-height:44px;height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.dock .seg button{min-height:40px;height:40px}
+.dock .tg{margin-right:2px}
+.dock .sep{display:none}
+.dock .menu{left:12px;right:12px;transform:none;width:auto;grid-template-columns:1fr;bottom:calc(100% + 6px);max-height:min(56vh,420px)}
+.dock .sel{max-width:min(42vw,168px)}
+}
 </style>
 <style>
 .drw{position:fixed;inset:0;z-index:40;pointer-events:none}
@@ -332,7 +345,7 @@ h2.hd{font-size:34px;line-height:1.14;letter-spacing:-.005em}
  .btab .bd{position:absolute;top:3px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--cta);color:#fff;font-style:normal;font-size:10px;font-weight:600;line-height:16px;text-align:center}
  .btab .bd:empty{display:none}
 }
-@media(max-width:700px){.wrap{padding:12px 14px 20px}.dock .row{flex-wrap:wrap}.dock{bottom:10px}}
+@media(max-width:700px){.wrap{padding:12px 14px 20px}}
 /* guest app extras */
 .ghero{height:150px;border-radius:16px;background:var(--hero) center 62%/cover;margin-bottom:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .gempty{padding:26px 4px}
@@ -475,7 +488,7 @@ h2.hd{font-size:32px;line-height:1.15;letter-spacing:-.015em}
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
-var S={view:'discover',note:null,variant:0,stage:0,outcome:null,extra:[],saved:true,editing:false,min:false};
+var S={view:'discover',note:null,variant:0,stage:0,outcome:null,extra:[],saved:true,editing:false,min:typeof matchMedia!=='undefined'&&matchMedia('(max-width:700px)').matches};
 var ORIG="Dear James and Eleanor, welcome on Friday. Your transfer and Saturday dinner are confirmed. For Sunday’s sunset, we can arrange a private cruise at €1,400, or a shared one at €700.";
 var UPD=["Dear James and Eleanor, welcome on Friday. Your transfer and Saturday dinner are confirmed.<br><br><mark>For your tenth anniversary on Sunday,</mark> we would love to arrange a private sunset cruise at €1,400, a little above your budget. <mark>Please reply to confirm.</mark> A shared cruise at €700 is also available.",
 "Dear James and Eleanor, welcome. Your transfer and Saturday dinner are confirmed. For your anniversary on Sunday: a private sunset cruise, €1,400. Reply “yes” and we will book it. A shared cruise at €700 is there if you prefer.",
