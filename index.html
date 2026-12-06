@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   <p id="lerr" class="lerr" role="alert"></p>
   <button class="btn" type="submit">Continue <span>→</span></button>
  </form>
- <p class="lf">Aurelia · take-home prototype · <a href="concepts-decision/" style="color:inherit">Concepts &amp; decision</a> · Photo: Planet Volumes on Unsplash</p>
+ <p class="lf">Aurelia · take-home prototype · <a href="concepts-decision/index.html" style="color:inherit">Concepts &amp; decision</a> · Photo: Planet Volumes on Unsplash</p>
 </div>
 <a class="sr-only" href="#right" onclick="document.getElementById('right').focus();return false">Skip to content</a>
 <div class="wrap">
@@ -158,6 +158,8 @@ h2.hd em{font-style:normal;color:var(--amberText)}
 .dock .tg{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#ffae35;margin-right:6px;white-space:nowrap}
 .dock button{height:30px;padding:0 12px;border-radius:999px;font-size:12px;color:#ddd;background:rgba(255,255,255,.08);white-space:nowrap}
 .dock button:hover{background:rgba(255,255,255,.18)}.dock button.on{background:#fff;color:#000}
+.dock a.plink{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;font-size:12px;color:#ddd;background:rgba(255,255,255,.08);white-space:nowrap;text-decoration:none}
+.dock a.plink:hover{background:rgba(255,255,255,.18);color:#fff}
 .dock .seg{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.08)}.dock .seg button{height:26px;background:none}.dock .seg button.on{background:#fff;color:#000}.dock .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 6px}
 .dock .sm{font-size:11px;color:#999;letter-spacing:.06em;text-transform:uppercase;margin:0 2px 0 4px}
 .dock .x{width:30px;padding:0}
@@ -350,6 +352,8 @@ h2.hd{font-size:34px;line-height:1.14;letter-spacing:-.005em}
 .pmg:first-child{margin-top:0}
 .popt{font-weight:400;font-size:14px}
 .pform .prs{width:100%;justify-content:center;height:46px;margin-top:4px}
+.pform .plink{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--hair);font-size:13px;font-weight:500;color:var(--ink);text-decoration:none}
+.pform .plink:hover{background:var(--soft)}
 /* guest app extras */
 .ghero{height:150px;border-radius:16px;background:var(--hero) center 62%/cover;margin-bottom:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .gempty{padding:26px 4px}
@@ -492,6 +496,7 @@ h2.hd{font-size:32px;line-height:1.15;letter-spacing:-.015em}
 (function(){
 var $=function(s){return document.querySelector(s)};
 var S={view:'discover',note:null,variant:0,stage:0,outcome:null,extra:[],saved:true,editing:false,min:false};
+var CONCEPTS_HREF='concepts-decision/index.html';
 var ORIG="Dear James and Eleanor, welcome on Friday. Your transfer and Saturday dinner are confirmed. For Sunday’s sunset, we can arrange a private cruise at €1,400, or a shared one at €700.";
 var UPD=["Dear James and Eleanor, welcome on Friday. Your transfer and Saturday dinner are confirmed.<br><br><mark>For your tenth anniversary on Sunday,</mark> we would love to arrange a private sunset cruise at €1,400, a little above your budget. <mark>Please reply to confirm.</mark> A shared cruise at €700 is also available.",
 "Dear James and Eleanor, welcome. Your transfer and Saturday dinner are confirmed. For your anniversary on Sunday: a private sunset cruise, €1,400. Reply “yes” and we will book it. A shared cruise at €700 is there if you prefer.",
@@ -501,6 +506,47 @@ var UPD2=1;var CLK={discover:'Tue 09:02',intervene:'Tue 09:38'};
 var STG=['Tue 09:42','Wed 12:00','Thu 12:00','Thu 18:00'];
 var esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
 var BASE=[['09:42','You','sent the message and handed the rest to Aurelia.'],['09:41','You','added the anniversary and saved it to the profile.'],['09:40','Aurelia','followed up with the spa provider.'],['09:12','Aurelia','placed the hold on the private cruise and drafted a message.'],['09:05','Aurelia','confirmed the transfer and Saturday dinner.']];
+function scCase(){return S.sc||(S.scId&&SCV[S.scId]?S.scId:null)}
+function tacitOn(){return !!S.note}
+function tacitAnniv(){return tacitOn()&&/anniversary/i.test(S.note)}
+function noteStrip(compact){
+ if(tacitOn())return '<div class="sr"><span class="eb">Your note</span><span class="tx">'+esc(S.note)+'</span>'+(compact?'':'<label class="sv"><input type="checkbox" id="sv" '+(S.saved?'checked':'')+'> Save to profile</label>')+'</div>';
+ return '<div class="sr"><span class="eb">Your note</span><span style="color:var(--mute)">None yet</span><button class="btn o sm" id="back" style="margin-left:auto">Add extra info +</button></div>'}
+function draftMarkup(){
+ if(S.custom)return {html:esc(S.custom).replace(/\n/g,'<br>'),updated:true,chg:'Edited by you.',custom:true};
+ var sc=scCase(),v=S.variant||0;
+ if(sc==='b3'){
+  var b3='Dear James and Eleanor, welcome on Friday. Your transfer and Saturday dinner are confirmed. <mark>The private cruise is no longer available.</mark> We can offer a shared sunset cruise at €700.';
+  if(tacitAnniv())b3='Dear James and Eleanor, welcome on Friday. Your transfer and Saturday dinner are confirmed. <mark>The private cruise is no longer available.</mark> <mark>For your tenth anniversary on Sunday,</mark> we would still love to help you celebrate with a shared sunset cruise at €700.';
+  return {html:b3,updated:tacitOn(),chg:tacitAnniv()?'Changed: leads with the occasion on the shared offer.':(tacitOn()?'Changed: reworked with your note.':'')};
+ }
+ if(sc==='b4'){
+  var b4='Dear James and Eleanor, the spa can only offer Sunday 17:00, which overlaps your sunset cruise. <mark>May we propose Saturday 11:00 or Monday 10:00 instead?</mark>';
+  if(tacitAnniv())b4='Dear James and Eleanor, the spa can only offer Sunday 17:00, which clashes with your sunset cruise and <mark>your anniversary that evening</mark>. <mark>May we propose Saturday 11:00 or Monday 10:00 instead?</mark>';
+  return {html:b4,updated:tacitOn(),chg:tacitAnniv()?'Changed: protects Sunday for the anniversary.':(tacitOn()?'Changed: reworked with your note.':'')};
+ }
+ if(tacitOn())return {html:UPD[v],updated:true,chg:v===0?'Changed: opens with the occasion, asks for authorization.':'Reworked: '+(S.reworked||'shorter').toLowerCase()+'.'};
+ return {html:ORIG,updated:false,chg:''};
+}
+function suggestGuestReply(){
+ if(tacitAnniv())return 'We can ask the provider for a 19:30 departure and will confirm shortly. If a later sail works better for your anniversary, say so—we will note it.';
+ return 'We can ask the provider for a 19:30 departure and will confirm shortly.';
+}
+function offerSharedDraft(){
+ var d='Dear James and Eleanor, the private cruise is no longer available. We can offer a shared sunset cruise at €700. Please reply to confirm.';
+ if(tacitAnniv())d='Dear James and Eleanor, the private cruise is no longer available. For your anniversary on Sunday, we can still offer a shared sunset cruise at €700. Please reply to confirm.';
+ return d;
+}
+function bindNoteDrawer(d){d.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){$('#kt').value=c.dataset.t;$('#kt').focus()}})}
+function applyTacitNote(v){
+ S.note=v;S.variant=0;S.custom=null;
+ setTimeout(function(){
+  if(S.view==='intervene')renderIntervene();
+  else if(S.view==='continue'){renderContinue();renderDock()}
+  else if(S.view==='discover'){renderDiscover();go('intervene')}
+  else go('intervene');
+ },0);
+}
 
 function qi(k,w,t,d,sel){return '<button class="qi'+(sel?' sel':'')+'" data-q="'+k+'"><div class="w"><i class="dot a"></i>'+w+'</div><div class="t">'+t+'</div><div class="d">'+d+'</div><div class="nt"></div></button>'}
 function rail(items,n,sub,wait){
@@ -523,14 +569,14 @@ function renderDiscover(){
  var sc=S.sc&&SCV[S.sc]==='discover'?S.sc:null;
  var rh=['Hold ends Thu 18:00','Needs guest approval'],hl='Hold ends Thu 18:00 · 57 h',boat=['Needs you','a'],spa=null,
   title='<mark>Your Sunday cruise</mark> needs a new plan.',
-  opts=opt('Option A · Shared','€700',[['Within budget'],['Not private',2],['Needs guest confirmation']])+opt('Option B · Private','€1,400',[['€400 over',1],['Needs authorization']],1,STAR+'Aurelia’s pick'),
-  draft=ORIG,dl='Draft · not sent',busy=false;
+  opts=opt('Option A · Shared','€700',[['Within budget'],['Not private',2],['Needs guest confirmation']])+(tacitAnniv()?opt('Option B · Private','€1,400',[['Leads the message'],['Needs authorization'],['Fits the occasion']],1,STAR+'Aurelia’s pick'):opt('Option B · Private','€1,400',[['€400 over',1],['Needs authorization']],1,STAR+'Aurelia’s pick')),
+  draft=(function(){var d=draftMarkup();return d.html})(),dl='Draft · '+(tacitOn()?'updated · ':'')+'not sent',busy=false;
  if(sc==='b3'){rh=['Changed now','Private cruise no longer held'];hl='Released by the provider';boat=['Hold lost','r'];title='<mark>Private cruise released</mark>, offer the shared one.';
-  opts='<div class="opt off"><i class="im ib"></i><div class="ob"><span class="eb">Option B · Private</span><div class="p"><b>€1,400</b><span class="tag red">'+XI+'Released</span></div><div class="cp"><span class="cc">Aurelia is looking for another departure</span></div></div></div>'+opt('Option A · Shared','€700',[['Still available'],['Within budget']],1,STAR+'Now the pick');
-  draft='Dear James and Eleanor, welcome on Friday. Your transfer and Saturday dinner are confirmed. <mark>The private cruise is no longer available.</mark> We can offer a shared sunset cruise at €700.';dl='Draft · updated · not sent'}
+  opts='<div class="opt off"><i class="im ib"></i><div class="ob"><span class="eb">Option B · Private</span><div class="p"><b>€1,400</b><span class="tag red">'+XI+'Released</span></div><div class="cp"><span class="cc">Aurelia is looking for another departure</span></div></div></div>'+opt('Option A · Shared','€700',tacitAnniv()?[['Still available'],['Within budget'],['Keeps Sunday for the occasion']]:[['Still available'],['Within budget']],1,STAR+'Now the pick');
+  draft=(function(){var d=draftMarkup();return d.html})();dl='Draft · '+(tacitOn()?'updated · ':'')+'not sent'}
  if(sc==='b4'){rh=['Conflict','Spa overlaps the cruise'];spa=['Clash Sun 17:00','r'];title='<mark>Spa Sunday 17:00 overlaps</mark> the sunset cruise.';
-  opts=opt('Alternative A','Sat 11:00',[['Clear of dinner'],['Clear of cruise']])+opt('Alternative B','Mon 10:00',[['Clear of dinner'],['Clear of cruise']],1,STAR+'Aurelia’s pick');
-  draft='Dear James and Eleanor, the spa can only offer Sunday 17:00, which overlaps your sunset cruise. <mark>May we propose Saturday 11:00 or Monday 10:00 instead?</mark>';dl='Draft · not sent'}
+  opts=opt('Alternative A','Sat 11:00',tacitAnniv()?[['Clear of dinner'],['Clear of cruise'],['Frees Sunday evening']]:[['Clear of dinner'],['Clear of cruise']])+opt('Alternative B','Mon 10:00',[['Clear of dinner'],['Clear of cruise']],1,STAR+'Aurelia’s pick');
+  draft=(function(){var d=draftMarkup();return d.html})();dl='Draft · '+(tacitOn()?'updated · ':'')+'not sent'}
  if(sc==='s2'){rh=['Working · started 09:12','Drafting the message and checking the hold…'];busy=true;boat=['Aurelia is working','o']}
  var rl=qi('h',rh[0],'The Hartwells · Sunset cruise',rh[1],1)+qi('o','Fri 09:00','Okafor · Early check-in','Room not ready until 14:00')+qi('v','Fri 12:00','Vasquez-Lind · Dinner','Table moved by 90 min');
  var nn=3;
@@ -544,22 +590,22 @@ function renderDiscover(){
  if(!busy){$('#ax').onclick=openDrawer;$('#es').onclick=function(){go('intervene')}}
 }
 function renderIntervene(){
- $('#rail').innerHTML=rail(qi('h','Hold ends Thu 18:00','The Hartwells · Sunset cruise','You are editing the message.',1)+qi('o','Fri 09:00','Okafor · Early check-in','Room not ready until 14:00')+qi('v','Fri 12:00','Vasquez-Lind · Dinner','Table moved by 90 min'),3,'Everything else is on track.',5);
- var n=!!S.note;
- var know=n?'<div class="sr"><span class="eb">Your note</span><span class="tx">'+esc(S.note)+'</span><label class="sv"><input type="checkbox" id="sv" '+(S.saved?'checked':'')+'> Save to profile</label></div>'
-  :'<div class="sr"><span class="eb">Your note</span><span style="color:var(--mute)">None yet</span><button class="btn o sm" id="back" style="margin-left:auto">Add extra info +</button></div>';
- var strip='<div class="strip">'+know+'<div class="sr"><span class="eb">Once you send</span><div class="pl"><span class="cc">Wed 12:00 · extend hold</span><span class="cc">Thu 12:00 · flag missing reply</span><span class="cc">Keep chasing the spa</span></div></div></div>';
- $('#right').innerHTML='<div class="card reveal">'+head('Hold ends Thu 18:00 · 56 h')+tiles(['Editing message','a'])+'</div>'+
- '<div class="card reveal" style="animation-delay:.05s"><h2 class="hd">Lead with the private cruise.</h2>'+
- '<div class="opts">'+opt('Option A · Shared','€700',[['Fallback'],['Within budget']])+opt('Option B · Private','€1,400',[['Leads the message'],['Needs authorization']],1,'')+'</div>'+
- strip+
- '<div class="box"><div class="top"><span class="eb">Draft · '+(n?'updated':'not sent')+'</span><span>Only you can send</span></div><p class="dt big" id="dt">'+(S.custom?esc(S.custom).replace(/\n/g,'<br>'):(n?UPD[S.variant]:ORIG))+'</p><p class="chg">'+(S.custom?'Edited by you.':(n?(S.variant===0?'Changed: opens with the occasion, asks for authorization.':'Reworked: '+(S.reworked||'shorter').toLowerCase()+'.'):''))+'</p>'+
- '<div class="acts"><button class="btn" id="send">Send and hand back <span>→</span></button><button class="btn o" id="edit">Edit text</button><button class="btn o" id="rw">Rework</button>'+(S.asked?'<span class="tag" style="align-self:center">Provider asked</span>':'<button class="btn o" id="fr">Also try, free</button>')+'</div></div></div>';
+ var sc=scCase(),dm=draftMarkup(),n=tacitOn();
+ var railH='Hold ends Thu 18:00',railD='You are editing the message.',hl='Hold ends Thu 18:00 · 56 h',tile='Editing message',hd='Lead with the private cruise.',optsH='';
+ if(sc==='b3'){railH='Changed now';railD='Offer the shared cruise instead.';hl='Released by the provider';tile='Shared offer';hd='Lead with the shared cruise.';optsH='<div class="opts"><div class="opt off"><i class="im ib"></i><div class="ob"><span class="eb">Option B · Private</span><div class="p"><b>€1,400</b><span class="tag red">'+XI+'Released</span></div></div></div>'+opt('Option A · Shared','€700',tacitAnniv()?[['Only option held'],['Keeps Sunday for the occasion']]:[['Only option held'],['Within budget']],1,'')+'</div>'}
+ else if(sc==='b4'){railH='Conflict';railD='Spa overlaps the cruise.';hl='Spa Sun 17:00 clash';tile='Spa reschedule';hd='Move the spa off Sunday evening.';optsH='<div class="opts">'+opt('Alternative A','Sat 11:00',tacitAnniv()?[['Clear of cruise'],['Frees Sunday evening']]:[['Clear of dinner'],['Clear of cruise']])+opt('Alternative B','Mon 10:00',[['Clear of dinner'],['Clear of cruise']],1,'')+'</div>'}
+ else optsH='<div class="opts">'+opt('Option A · Shared','€700',[['Fallback'],['Within budget']])+(tacitAnniv()?opt('Option B · Private','€1,400',[['Leads the message'],['Needs authorization'],['Fits the occasion']],1,''):opt('Option B · Private','€1,400',[['Leads the message'],['Needs authorization']],1,''))+'</div>';
+ var strip='<div class="strip">'+noteStrip()+'<div class="sr"><span class="eb">Once you send</span><div class="pl"><span class="cc">Wed 12:00 · extend hold</span><span class="cc">Thu 12:00 · flag missing reply</span><span class="cc">Keep chasing the spa</span></div></div></div>';
+ $('#rail').innerHTML=rail(qi('h',railH,'The Hartwells · Sunset cruise',railD,1)+qi('o','Fri 09:00','Okafor · Early check-in','Room not ready until 14:00')+qi('v','Fri 12:00','Vasquez-Lind · Dinner','Table moved by 90 min'),3,'Everything else is on track.',5);
+ $('#right').innerHTML='<div class="card reveal">'+head(hl)+tiles([tile,'a'],sc==='b4'?['Clash Sun 17:00','r']:null)+'</div>'+
+ '<div class="card reveal" style="animation-delay:.05s"><h2 class="hd">'+hd+'</h2>'+optsH+strip+
+ '<div class="box"><div class="top"><span class="eb">Draft · '+(n||dm.custom?'updated':'not sent')+'</span><span>Only you can send</span></div><p class="dt big" id="dt">'+dm.html+'</p><p class="chg">'+dm.chg+'</p>'+
+ '<div class="acts"><button class="btn" id="send">Send and hand back <span>→</span></button><button class="btn o" id="edit">Edit text</button><button class="btn o" id="rw">Rework</button>'+(sc==='b3'||sc==='b4'?'':(S.asked?'<span class="tag" style="align-self:center">Provider asked</span>':'<button class="btn o" id="fr">Also try, free</button>'))+'</div></div></div>';
  bindQ($('#rail'));
  var sv=$('#sv');if(sv)sv.onchange=function(e){S.saved=e.target.checked};
  var bk=$('#back');if(bk)bk.onclick=openDrawer;
  $('#edit').onclick=openEdit;
- $('#rw').onclick=openRework;
+ var rw=$('#rw');if(rw)rw.onclick=openRework;
  var fr=$('#fr');if(fr)fr.onclick=openFree;
  $('#send').onclick=function(){S.stage=0;S.outcome=null;go('continue')};
  intvScn();
@@ -582,8 +628,9 @@ function intvScn(){
 }
 function contExtra(oc,st,end,thu,sc){
  if(sc==='s5')return '<div class="box alert red"><div class="ar"><div><span class="eb">Needs you</span><p>Aurelia could not reach the spa after 3 tries. Last tried 12:00. A phone call is the next step.</p></div><button class="btn" id="cs">Call the spa</button></div></div>';
- if(oc==='else')return '<div class="box"><div class="top"><span class="eb">Guest reply · 10:14</span><span>Not sent</span></div><p class="dt" style="font-family:var(--serif);font-size:18px">“Can we leave later, around 19:30?”</p><div class="rd" style="margin:14px 0"></div><span class="eb" style="color:var(--mute)">Suggested reply</span><p class="dt" style="margin-top:8px">We can ask the provider for a 19:30 departure and will confirm shortly.</p><div class="acts"><button class="btn" id="xs">Edit and send <span>→</span></button></div></div>';
- if(end)return '<div class="box alert"><div class="ar"><div><span class="eb">Hold released</span><p>The private cruise was released at Thursday 18:00. The shared cruise is still available.</p></div><button class="btn" id="xo">Offer the shared cruise <span>→</span></button></div></div>';
+ if(oc==='else'){var sr=suggestGuestReply();
+  return '<div class="box"><div class="top"><span class="eb">Guest reply · 10:14</span><span>Not sent</span></div><p class="dt" style="font-family:var(--serif);font-size:18px">“Can we leave later, around 19:30?”</p><div class="rd" style="margin:14px 0"></div><span class="eb" style="color:var(--mute)">Suggested reply</span><p class="dt" style="margin-top:8px">'+sr+'</p><p class="chg">'+(tacitOn()?('Changed: Aurelia weighed “'+esc(S.note)+'” on this reply.'):'')+'</p><div class="acts"><button class="btn" id="xs">Edit and send <span>→</span></button><button class="btn o" id="tb2">Add extra info +</button></div></div>'}
+ if(end)return '<div class="box alert"><div class="ar"><div><span class="eb">Hold released</span><p>The private cruise was released at Thursday 18:00. The shared cruise is still available.</p></div><button class="btn" id="xo">Offer the shared cruise <span>→</span></button></div></div><div class="box" style="margin-top:10px"><div class="top"><span class="eb">Draft · '+(tacitOn()?'updated · ':'')+'not sent</span><span>Only you can send</span></div><p class="dt">'+offerSharedDraft()+'</p></div>';
  if(thu)return '<div class="box alert"><div class="ar"><div><span class="eb">Suggested nudge</span><p>Just checking you saw our note about Sunday’s cruise. The hold ends today at 18:00.</p></div><button class="btn" id="xn">Send nudge <span>→</span></button></div></div>';
  return '';
 }
@@ -591,8 +638,9 @@ function contBind(){
  var m=function(id,fn){var b=$(id);if(b)b.onclick=fn};
  m('#cs',function(){drawer('Call the spa','<p style="color:var(--ink);margin-bottom:14px">Aurelia tried 3 times, last at 12:00. Call the provider, then tell Aurelia what they said.</p><textarea id="kt" placeholder="What did the spa say?"></textarea>',[{o:1,l:'Cancel',arrow:false},{l:'Log the call',fn:function(){var v=$('#kt').value.trim();if(!v)return false;S.extra.unshift(['12:30','You','called the spa: “'+esc(v)+'”.']);S.sc=null;setTimeout(function(){renderContinue();renderDock()},0)}}])});
  m('#xs',function(){S.extra.unshift([STG[S.stage].slice(-5),'You','sent the suggested reply to the guests.']);S.outcome=null;renderContinue();renderDock()});
- m('#xo',function(){drawer('Offer the shared cruise','<p style="color:var(--ink);margin-bottom:12px">Draft to the guests</p><p class="dt" style="margin:0">Dear James and Eleanor, the private cruise is no longer available. We can offer a shared sunset cruise at €700. Please reply to confirm.</p><p class="foot">Only you can send.</p>',[{o:1,l:'Cancel',arrow:false},{l:'Send',fn:function(){S.extra.unshift(['18:05','You','sent the shared cruise offer.']);setTimeout(function(){renderContinue();renderDock()},0)}}])});
+ m('#xo',function(){drawer('Offer the shared cruise','<p style="color:var(--ink);margin-bottom:12px">Draft to the guests</p><p class="dt" style="margin:0" id="xod">'+offerSharedDraft()+'</p><p class="foot">Only you can send.</p>',[{o:1,l:'Cancel',arrow:false},{l:'Send',fn:function(){S.extra.unshift(['18:05','You','sent the shared cruise offer.']);setTimeout(function(){renderContinue();renderDock()},0)}}])});
  m('#xn',function(){S.extra.unshift(['12:05','You','sent a nudge to the guests.']);renderContinue();renderDock()});
+ m('#tb2',openDrawer);
 }
 function tli(c,w,h,p){return '<div class="ti '+c+'"><i></i><div class="w">'+w+'</div><h3>'+h+'</h3><p>'+p+'</p></div>'}
 function end2(oc,st){return !oc&&st>=3}
@@ -623,7 +671,8 @@ function renderContinue(){
  $('#rail').innerHTML=rail(q,nn,back?'The Hartwells are back in your queue.':'The Hartwells moved out of the queue.',back?5:(oc?5:6));
  bindQ($('#rail'));
  var rows=extra.concat(S.extra).concat(BASE);
- $('#right').innerHTML='<div class="card reveal">'+head(hold)+tiles(boat,sc==='s5'?['Unreachable','r']:null)+'</div>'+
+ var tacitCard=tacitOn()?'<div class="card reveal" style="animation-delay:.03s"><div class="strip" style="margin:0">'+noteStrip(1)+'</div><p class="foot" style="margin:8px 0 0">Aurelia is weighing this on the next draft and follow-up.</p></div>':'';
+ $('#right').innerHTML='<div class="card reveal">'+head(hold)+tiles(boat,sc==='s5'?['Unreachable','r']:null)+'</div>'+tacitCard+
  '<div class="card reveal" style="animation-delay:.05s"><h2 class="hd">'+headA+'</h2>'+(sub?'<p class="sub">'+sub+'</p>':'')+contExtra(oc,st,end2(oc,st),(st>=2&&!oc)||sc==='s5',sc)+
  '<div class="box"><span class="eb">What happens next</span><div class="tl">'+tl+'</div></div>'+
  '<div class="box"><span class="eb">If the guests reply</span><div class="three"><div class="opt"><b>Authorize €1,400</b><p>Aurelia books it.</p></div><div class="opt"><b>Choose €700</b><p>Aurelia books it, hold released.</p></div><div class="opt"><b>Ask something else</b><p>Back to you, reply drafted.</p></div></div></div>'+
@@ -658,7 +707,7 @@ function protoPanelHtml(){
  var steps=V.map(function(v,i){return '<button type="button" data-v="'+v[0]+'" class="ptab'+(S.view===v[0]?' on':'')+'">'+(i+1)+' · '+v[1]+'</button>'}).join('');
  var dev=S.who==='guest'?'':'<div class="pf"><span class="eb">Device</span><div class="pseg" role="group" aria-label="Device"><button type="button" data-d="desktop" class="'+(S.dev==='mobile'?'':'on')+'">Desktop</button><button type="button" data-d="mobile" class="'+(S.dev==='mobile'?'on':'')+'">Mobile</button></div></div>';
  var sc=window.__G.map(function(g){return '<div class="pmg">'+g[0]+'</div>'+g[1].map(function(x){return '<button type="button" class="popt'+(S.scId===x[0]||(!S.scId&&x[0]==='main')?' on':'')+'" data-sc="'+x[0]+'">'+x[1]+'</button>'}).join('')}).join('');
- return '<div class="pform"><p class="pnote">Presenter controls — not part of the product UI.</p><div class="pf"><span class="eb">Step</span><div class="psteps" role="group" aria-label="Prototype step">'+steps+'</div></div><div class="pf"><span class="eb">View as</span><div class="pseg" role="group" aria-label="View as"><button type="button" data-w="desk" class="'+(S.who==='guest'?'':'on')+'">Desk</button><button type="button" data-w="guest" class="'+(S.who==='guest'?'on':'')+'">Guest app</button></div></div>'+dev+'<div class="pf"><span class="eb">Scenario</span><div class="psc">'+sc+'</div></div><button type="button" class="btn o prs" data-rs>Restart flow</button></div>'}
+ return '<div class="pform"><p class="pnote">Presenter controls — not part of the product UI.</p><div class="pf"><span class="eb">Step</span><div class="psteps" role="group" aria-label="Prototype step">'+steps+'</div></div><div class="pf"><span class="eb">View as</span><div class="pseg" role="group" aria-label="View as"><button type="button" data-w="desk" class="'+(S.who==='guest'?'':'on')+'">Desk</button><button type="button" data-w="guest" class="'+(S.who==='guest'?'on':'')+'">Guest app</button></div></div>'+dev+'<div class="pf"><span class="eb">Scenario</span><div class="psc">'+sc+'</div></div><a class="plink" href="'+CONCEPTS_HREF+'" target="_blank" rel="noopener">Concepts &amp; decision <span aria-hidden="true">↗</span></a><button type="button" class="btn o prs" data-rs>Restart flow</button></div>'}
 function openProtoPanel(){
  drawer('Prototype',protoPanelHtml(),[{o:1,l:'Close',arrow:false}],function(d){bindDockControls(d.querySelector('.pform'),{closeOnNav:true})});
  var bp=$('#bproto');if(bp)bp.setAttribute('aria-expanded','true')}
@@ -667,7 +716,7 @@ function renderDock(){
  $('#dock').classList.toggle('min',S.min);
  var menu='';
  if(S.menu){menu='<div class="menu">'+window.__G.map(function(g){return '<div class="mc"><div class="mg">'+g[0]+'</div>'+g[1].map(function(x){return '<button data-sc="'+x[0]+'" class="'+(S.scId===x[0]||(!S.scId&&x[0]==='main')?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'}).join('')+'</div>'}
- $('#drow').innerHTML=menu+'<span class="tg">Prototype</span>'+V.map(function(v,i){return '<button data-v="'+v[0]+'" class="'+(S.view===v[0]?'on':'')+'">'+(i+1)+' · '+v[1]+'</button>'}).join('')+'<span class="sep"></span><span class="seg" role="group" aria-label="View as"><button data-w="desk" class="'+(S.who==='guest'?'':'on')+'" aria-pressed="'+(S.who!=='guest')+'">Desk</button><button data-w="guest" class="'+(S.who==='guest'?'on':'')+'" aria-pressed="'+(S.who==='guest')+'">Guest app</button></span><span class="sep"></span>'+(S.who==='guest'?'':'<span class="seg" role="group" aria-label="Device"><button data-d="desktop" class="'+(S.dev==='mobile'?'':'on')+'" aria-pressed="'+(S.dev!=='mobile')+'">Desktop</button><button data-d="mobile" class="'+(S.dev==='mobile'?'on':'')+'" aria-pressed="'+(S.dev==='mobile')+'">Mobile</button></span><span class="sep"></span>')+'<button id="sb" class="sel">'+scLabel()+' ▾</button><button id="rs">Restart</button><button class="x" id="mn" title="Collapse">'+(S.min?'+':'–')+'</button>';
+ $('#drow').innerHTML=menu+'<span class="tg">Prototype</span>'+V.map(function(v,i){return '<button data-v="'+v[0]+'" class="'+(S.view===v[0]?'on':'')+'">'+(i+1)+' · '+v[1]+'</button>'}).join('')+'<span class="sep"></span><span class="seg" role="group" aria-label="View as"><button data-w="desk" class="'+(S.who==='guest'?'':'on')+'" aria-pressed="'+(S.who!=='guest')+'">Desk</button><button data-w="guest" class="'+(S.who==='guest'?'on':'')+'" aria-pressed="'+(S.who==='guest')+'">Guest app</button></span><span class="sep"></span>'+(S.who==='guest'?'':'<span class="seg" role="group" aria-label="Device"><button data-d="desktop" class="'+(S.dev==='mobile'?'':'on')+'" aria-pressed="'+(S.dev!=='mobile')+'">Desktop</button><button data-d="mobile" class="'+(S.dev==='mobile'?'on':'')+'" aria-pressed="'+(S.dev==='mobile')+'">Mobile</button></span><span class="sep"></span>')+'<button id="sb" class="sel">'+scLabel()+' ▾</button><a class="plink" href="'+CONCEPTS_HREF+'" target="_blank" rel="noopener" title="Wireframes, concepts, and metrics">Concepts ↗</a><button id="rs">Restart</button><button class="x" id="mn" title="Collapse">'+(S.min?'+':'–')+'</button>';
  bindDockControls($('#drow'));
  $('#sb').onclick=function(){S.menu=!S.menu;renderDock()};
  $('#mn').onclick=function(){S.min=!S.min;S.menu=false;renderDock()};
@@ -683,9 +732,9 @@ function drawer(title,body,acts,onOpen){
  if(onOpen)onOpen(d);setTimeout(function(){var f=d.querySelector('textarea')||d.querySelector('button.chip,.qi,[data-a]')||$('#dx');f&&f.focus()},60)}
 function openDrawer(){
  drawer('Add extra info','<p style="color:var(--ink);margin-bottom:14px">Anything you remember about them that Aurelia should weigh before this goes out?</p><div class="chips"><button class="chip" data-t="They’re celebrating their 10th wedding anniversary on Sunday.">10th anniversary on Sunday</button><button class="chip" data-t="James prefers early evenings.">Prefers early evenings</button></div><textarea id="kt" placeholder="Write it as you would tell a colleague.">'+(S.note?esc(S.note):'')+'</textarea><p class="foot">Aurelia will reweigh the draft and the recommendation. Nothing is sent.</p>',
- [{o:1,l:'Cancel',arrow:false},{l:'Add to draft',fn:function(){var v=$('#kt').value.trim();if(!v){$('#kt').focus();return false}S.note=v;S.variant=0;S.custom=null;setTimeout(function(){if(S.view==='intervene')renderIntervene();else go('intervene')},0)}}],
- function(d){d.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){$('#kt').value=c.dataset.t;$('#kt').focus()}})})}
-function plain(){return (S.note?UPD[S.variant]:ORIG).replace(/<br>/g,'\n').replace(/<[^>]+>/g,'')}
+ [{o:1,l:'Cancel',arrow:false},{l:'Add to draft',fn:function(){var v=$('#kt').value.trim();if(!v){$('#kt').focus();return false}applyTacitNote(v)}}],
+ bindNoteDrawer)}
+function plain(){return draftMarkup().html.replace(/<br>/g,'\n').replace(/<[^>]+>/g,'')}
 function openEdit(){
  drawer('Edit text','<p style="color:var(--ink);margin-bottom:14px">Change the message in your own words. Only you can send it.</p><textarea id="kt" style="min-height:300px">'+esc(S.custom||plain())+'</textarea>',
  [{o:1,l:'Cancel',arrow:false},{l:'Save text',fn:function(){var v=$('#kt').value.trim();if(!v){return false}S.custom=v;setTimeout(renderIntervene,0)}}])}
@@ -697,8 +746,9 @@ function openFree(){
  drawer('Also try, at no cost','<p style="color:var(--ink)">Ask the provider for a private departure under €1,000.</p><p class="foot">Nothing is booked unless the guests agree. Aurelia will tell you if the provider answers.</p>',
  [{o:1,l:'Cancel',arrow:false},{l:'Ask the provider',fn:function(){S.extra.unshift(['09:43','Aurelia','asked the provider for a private departure under €1,000.']);S.asked=true;setTimeout(renderIntervene,0)}}])}
 function openTell(){
- drawer('Tell Aurelia something new','<p style="color:var(--ink);margin-bottom:14px">Aurelia will weigh it on every next step.</p><textarea id="kt" placeholder="What should Aurelia know?"></textarea>',
- [{o:1,l:'Cancel',arrow:false},{l:'Tell Aurelia',fn:function(){var v=$('#kt').value.trim();if(!v)return false;S.extra.unshift([STG[S.stage].slice(-5),'You','told Aurelia: “'+esc(v)+'”.']);setTimeout(function(){renderContinue();renderDock()},0)}}])}
+ drawer('Tell Aurelia something new','<p style="color:var(--ink);margin-bottom:14px">Tacit knowledge reshapes the next draft, reply, and recommendation—not just the activity log.</p><div class="chips"><button class="chip" data-t="They’re celebrating their 10th wedding anniversary on Sunday.">10th anniversary on Sunday</button><button class="chip" data-t="James prefers early evenings.">Prefers early evenings</button></div><textarea id="kt" placeholder="What should Aurelia know?">'+(S.note?esc(S.note):'')+'</textarea>',
+ [{o:1,l:'Cancel',arrow:false},{l:'Update and continue',fn:function(){var v=$('#kt').value.trim();if(!v)return false;var had=!!S.note;S.note=v;S.variant=0;S.custom=null;S.extra.unshift([STG[S.stage].slice(-5),'You',(had?'updated':'added')+' context: “'+esc(v)+'”. Aurelia reworked the next draft.']);setTimeout(function(){renderContinue();renderDock()},0)}}],
+ bindNoteDrawer)}
 function openGroup(kind){
  var w=kind==='wait';
  var rows=w?[['The Hartwells · Spa treatment','Awaiting provider · Aurelia is following up'],S.view==='continue'&&!S.outcome?['The Hartwells · Sunset cruise','Waiting on the guests · hold ends Thu 18:00']:null]:[['The Hartwells · Airport transfer','Confirmed'],['The Hartwells · Saturday dinner','Confirmed']];

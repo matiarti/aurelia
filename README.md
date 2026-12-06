@@ -121,7 +121,7 @@ Hero photography on the login screen: [Planet Volumes](https://unsplash.com) (Un
 aurelia/
 ├── index.html      # entire experience (HTML, CSS, JS)
 ├── concepts-decision/
-│   └── index.html  # Enter case · explore / decide / execute write-up
+│   └── index.html  # Enter case · explore / decide / execute / metrics write-up
 ├── og.jpg          # Open Graph / social preview (1024×576)
 ├── favicon.png     # app icon (512×512)
 ├── logo/           # brand marks
