@@ -495,7 +495,7 @@ h2.hd{font-size:32px;line-height:1.15;letter-spacing:-.015em}
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
-var S={view:'discover',note:null,variant:0,stage:0,outcome:null,extra:[],saved:true,editing:false,min:false};
+var S={view:'discover',note:null,variant:0,stage:0,outcome:null,extra:[],saved:true,editing:false,min:false,spaDone:false};
 var CONCEPTS_HREF='concepts-decision/index.html';
 var ORIG="Dear James and Eleanor, welcome on Friday. Your transfer and Saturday dinner are confirmed. For Sunday’s sunset, we can arrange a private cruise at €1,400, or a shared one at €700.";
 var UPD=["Dear James and Eleanor, welcome on Friday. Your transfer and Saturday dinner are confirmed.<br><br><mark>For your tenth anniversary on Sunday,</mark> we would love to arrange a private sunset cruise at €1,400, a little above your budget. <mark>Please reply to confirm.</mark> A shared cruise at €700 is also available.",
@@ -507,6 +507,9 @@ var STG=['Tue 09:42','Wed 12:00','Thu 12:00','Thu 18:00'];
 var esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
 var BASE=[['09:42','You','sent the message and handed the rest to Aurelia.'],['09:41','You','added the anniversary and saved it to the profile.'],['09:40','Aurelia','followed up with the spa provider.'],['09:12','Aurelia','placed the hold on the private cruise and drafted a message.'],['09:05','Aurelia','confirmed the transfer and Saturday dinner.']];
 function scCase(){return S.sc||(S.scId&&SCV[S.scId]?S.scId:null)}
+function spaTlItem(){return S.spaDone?tli('done','Done','Spa booked · Sat 11:00','Confirmed with the provider.'):tli('now','Ongoing','Chasing the spa','Next chase 12:00.')}
+function spaTileArg(sc){if(S.spaDone)return ['Confirmed · Sat 11:00',''];if(sc==='s5')return ['Unreachable','r'];return null}
+function stayFullyBooked(oc){return S.spaDone&&(oc==='auth'||oc==='shared')}
 function tacitOn(){return !!S.note}
 function tacitAnniv(){return tacitOn()&&/anniversary/i.test(S.note)}
 function noteStrip(compact){
@@ -648,19 +651,24 @@ function renderContinue(){
  var sc=S.sc&&SCV[S.sc]==='continue'?S.sc:null;var st=S.stage,oc=S.outcome,t=STG[st],hh=t.slice(-5),back=false,tl='',extra=[];
  var hours=[56,31,6,0][st],boat=['Waiting on guests','o'],headA='Sent. Aurelia has the rest.',headB='',sub='',hold='Hold ends Thu 18:00 · '+hours+' h';
  BASE[1]=!S.note?['09:41','You','reviewed the draft as Aurelia wrote it.']:(S.saved?['09:41','You','added the anniversary and saved it to the profile.']:['09:41','You','added the anniversary to the draft only.']);
- var spa=tli('now','Ongoing','Chasing the spa','Next chase 12:00.');
+ var spa=spaTlItem();
  if(oc==='auth'){extra=[[hh,'Guests','authorized the private cruise at €1,400.'],[hh,'Aurelia','booked the private cruise and confirmed to you and the guests.']];
   tl=tli('done','Done','Private cruise booked · €1,400','Authorized and confirmed.')+spa+tli('done','Hold','Used','Nothing left to expire.');
-  headA='Private cruise booked.';headB='';sub='';boat=['Booked · €1,400',''];hold='Booked'}
+  headA=stayFullyBooked('auth')?'Private cruise and spa are booked.':'Private cruise booked.';
+  if(stayFullyBooked('auth'))sub='Saturday spa and Sunday cruise are confirmed to the guests.';
+  headB='';boat=['Booked · €1,400',''];hold='Booked'}
  else if(oc==='shared'){extra=[[hh,'Guests','chose the shared cruise at €700.'],[hh,'Aurelia','booked the shared cruise and released the hold.']];
   tl=tli('done','Done','Shared cruise booked · €700','Confirmed to everyone.')+spa+tli('gone','Hold','Released','At no cost.');
-  headA='Shared cruise booked.';headB='';sub='';boat=['Booked · €700',''];hold='Booked'}
+  headA=stayFullyBooked('shared')?'Shared cruise and spa are booked.':'Shared cruise booked.';
+  if(stayFullyBooked('shared'))sub='Saturday spa and Sunday cruise are confirmed to the guests.';
+  headB='';boat=['Booked · €700',''];hold='Booked'}
  else if(oc==='else'){extra=[[hh,'Guests',S.guestQ?'asked: “'+esc(S.guestQ)+'”':'replied with a question.'],[hh,'Aurelia','drafted a suggested reply and moved the Hartwells back to your queue.']];back=true;
   tl=tli('flag','Needs you','Guests asked something','Suggested reply ready.')+spa+tli('pend','Thu 18:00','Hold ends','Still on the clock.');
   headA='The guests replied.';headB='';sub='';boat=['Needs you','a']}
  else{var wed=st>=1,thu=st>=2,end=st>=3;
   if(wed)extra.push(['12:00','Aurelia','asked the provider to extend the hold.']);if(thu)extra.push(['12:00','Aurelia','flagged the missing reply to you.']);if(end)extra.push(['18:00','Aurelia','released the private cruise. Nothing was booked.']);
   back=thu;
+  if(S.spaDone&&!oc)headA='Spa is booked. Waiting on the guests for Sunday.';
   tl=tli(end?'gone':(thu?'flag':'now'),end?'Ended':'Now',end?'No reply in time':'Guests to reply',end?'Nothing was booked.':'Nothing is booked until they answer.')+spa+
    tli(wed?'done':'pend','Wed 12:00','Extend the hold',wed?'Sent.':'Scheduled.')+tli(thu?'flag':'pend','Thu 12:00','Flag a missing reply',thu?'Flagged to you.':'Scheduled.')+tli(end?'gone':'pend','Thu 18:00','Hold ends',end?'Released.':'Free, nonbinding.');
   if(thu&&!end){headA='No reply yet, hold ends at 18:00.';headB='';sub='';boat=['Needs you','r']}
@@ -672,23 +680,25 @@ function renderContinue(){
  bindQ($('#rail'));
  var rows=extra.concat(S.extra).concat(BASE);
  var tacitCard=tacitOn()?'<div class="card reveal" style="animation-delay:.03s"><div class="strip" style="margin:0">'+noteStrip(1)+'</div><p class="foot" style="margin:8px 0 0">Aurelia is weighing this on the next draft and follow-up.</p></div>':'';
- $('#right').innerHTML='<div class="card reveal">'+head(hold)+tiles(boat,sc==='s5'?['Unreachable','r']:null)+'</div>'+tacitCard+
+ var guestFork=stayFullyBooked(oc)?'':'<div class="box"><span class="eb">If the guests reply</span><div class="three"><div class="opt"><b>Authorize €1,400</b><p>Aurelia books it.</p></div><div class="opt"><b>Choose €700</b><p>Aurelia books it, hold released.</p></div><div class="opt"><b>Ask something else</b><p>Back to you, reply drafted.</p></div></div></div>';
+ var footNote=stayFullyBooked(oc)?'The Hartwell stay is set. Aurelia will only surface a change or a new request.':(S.spaDone&&!oc?'You’ll hear back when the guests choose a cruise, or if the hold needs you.':'You’ll hear back only if the guests reply, the spa confirms, or the hold needs you.');
+ $('#right').innerHTML='<div class="card reveal">'+head(hold)+tiles(boat,spaTileArg(sc))+'</div>'+tacitCard+
  '<div class="card reveal" style="animation-delay:.05s"><h2 class="hd">'+headA+'</h2>'+(sub?'<p class="sub">'+sub+'</p>':'')+contExtra(oc,st,end2(oc,st),(st>=2&&!oc)||sc==='s5',sc)+
- '<div class="box"><span class="eb">What happens next</span><div class="tl">'+tl+'</div></div>'+
- '<div class="box"><span class="eb">If the guests reply</span><div class="three"><div class="opt"><b>Authorize €1,400</b><p>Aurelia books it.</p></div><div class="opt"><b>Choose €700</b><p>Aurelia books it, hold released.</p></div><div class="opt"><b>Ask something else</b><p>Back to you, reply drafted.</p></div></div></div>'+
- '<div class="box"><span class="eb">Activity · today</span><div class="lg">'+rows.map(function(r){return '<div><time>'+r[0]+'</time><b>'+r[1]+'</b><span>'+r[2]+'</span></div>'}).join('')+'</div><div class="acts"><button class="btn o" id="tb">Tell Aurelia something new <span>+</span></button></div><p class="foot">You’ll hear back only if the guests reply, the spa confirms, or the hold needs you.</p></div></div>';
+ '<div class="box"><span class="eb">What happens next</span><div class="tl">'+tl+'</div></div>'+guestFork+
+ '<div class="box"><span class="eb">Activity · today</span><div class="lg">'+rows.map(function(r){return '<div><time>'+r[0]+'</time><b>'+r[1]+'</b><span>'+r[2]+'</span></div>'}).join('')+'</div><div class="acts"><button class="btn o" id="tb">Tell Aurelia something new <span>+</span></button></div><p class="foot">'+footNote+'</p></div></div>';
  $('#tb').onclick=openTell;contBind();
 }
 var SCV={},SCN=[];
 (function(){var G=[['Main flow',[['main','Main flow','discover',function(){}],['auth','Sign-in screen','discover',function(){}]]],
 ['Guest replies',[['r1','Guests authorize €1,400','continue',function(){S.stage=0;S.outcome='auth'}],['r2','Guests choose €700','continue',function(){S.stage=0;S.outcome='shared'}],['r3','Guests ask something else','continue',function(){S.stage=0;S.outcome='else'}]]],
+['Provider replies',[['p1','Spa confirms · everything booked','continue',function(){S.stage=0;S.outcome='auth';S.spaDone=true;S.extra=[['11:24','Spa provider','confirmed Saturday 11:00.'],['11:25','Aurelia','booked the spa and notified the guests.']]}],['p2','Spa confirms · cruise pending','continue',function(){S.stage=0;S.outcome=null;S.spaDone=true;S.extra=[['11:24','Spa provider','confirmed Saturday 11:00.'],['11:25','Aurelia','booked the spa and notified the guests.']]}]]],
 ['Inconveniences',[['b1','No reply before Thursday','continue',function(){S.stage=2;S.outcome=null}],['b2','Hotel covers part of the €400','intervene',function(){S.note=S.note||'They’re celebrating their 10th wedding anniversary on Sunday.';S.approved=false}],['b3','Provider releases the cruise','discover',function(){}],['b4','Spa slot clashes with Sunday','discover',function(){}]]],
 ['States',[['s1','Empty queue','discover',function(){}],['s2','Aurelia is working','discover',function(){}],['s3','Hold expired','continue',function(){S.stage=3;S.outcome=null}],['s5','Aurelia could not complete','continue',function(){S.stage=2;S.outcome=null}],['s6','Draft is out of date','intervene',function(){S.updated=false;S.note=S.note||'They’re celebrating their 10th wedding anniversary on Sunday.'}],['s7','Message not sent (offline)','intervene',function(){}]]]];
 G.forEach(function(g){g[1].forEach(function(x){SCV[x[0]]=x[2];SCN.push({id:x[0],l:x[1],v:x[2],f:x[3],g:g[0]})})});SCV.main='discover';SCV.r1=SCV.r2=SCV.r3='continue';SCV.s3='continue';
 window.__G=G})();
 function scLabel(){var x=SCN.filter(function(n){return n.id===S.scId})[0];return x?x.l:'Main flow'}
 function applySc(id){if(id==='auth'){S.menu=false;closeDrawer();var pi=$('#lp');if(pi)pi.value='';setLocked(true);renderDock();return}var x=SCN.filter(function(n){return n.id===id})[0];S.scId=id;
- var keep=S.note;S.stage=0;S.outcome=null;S.sc=null;S.guestQ=null;S.gs='msg';
+ var keep=S.note;S.stage=0;S.outcome=null;S.sc=null;S.guestQ=null;S.gs='msg';S.spaDone=false;
  if(id!=='main'){S.sc=id;x.f()}
  if(id==='main'){S.note=null;S.extra=[]}
  S.menu=false;go(x.v);if(location.hash==='#'+x.v)show(x.v)}
@@ -701,7 +711,7 @@ function bindDockControls(root,opts){
  root.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){S.dev=b.dataset.d;S.menu=false;end();show(S.view)}});
  root.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){S.who=b.dataset.w;S.menu=false;end();show(S.view)}});
  var rs=root.querySelector('#rs')||root.querySelector('[data-rs]');
- if(rs)rs.onclick=function(){S={view:'discover',note:null,variant:0,stage:0,outcome:null,extra:[],saved:true,editing:false,min:S.min,who:S.who,dev:S.dev};closeDrawer();go('discover');renderDock()}}
+ if(rs)rs.onclick=function(){S={view:'discover',note:null,variant:0,stage:0,outcome:null,extra:[],saved:true,editing:false,min:S.min,who:S.who,dev:S.dev,spaDone:false};closeDrawer();go('discover');renderDock()}}
 function protoPanelHtml(){
  var V=[['discover','Discover'],['intervene','Intervene'],['continue','Continue']];
  var steps=V.map(function(v,i){return '<button type="button" data-v="'+v[0]+'" class="ptab'+(S.view===v[0]?' on':'')+'">'+(i+1)+' · '+v[1]+'</button>'}).join('');
@@ -751,7 +761,8 @@ function openTell(){
  bindNoteDrawer)}
 function openGroup(kind){
  var w=kind==='wait';
- var rows=w?[['The Hartwells · Spa treatment','Awaiting provider · Aurelia is following up'],S.view==='continue'&&!S.outcome?['The Hartwells · Sunset cruise','Waiting on the guests · hold ends Thu 18:00']:null]:[['The Hartwells · Airport transfer','Confirmed'],['The Hartwells · Saturday dinner','Confirmed']];
+ var rows=w?[(S.spaDone?null:['The Hartwells · Spa treatment','Awaiting provider · Aurelia is following up']),S.view==='continue'&&!S.outcome&&!stayFullyBooked(S.outcome)?['The Hartwells · Sunset cruise','Waiting on the guests · hold ends Thu 18:00']:null]:[['The Hartwells · Airport transfer','Confirmed'],['The Hartwells · Saturday dinner','Confirmed']];
+ if(w&&S.spaDone&&!S.outcome)rows=(rows||[]).filter(Boolean);
  drawer(w?'Waiting on others':'Handled by Aurelia','<div class="rg" style="padding-top:0"><span><i class="dot '+(w?'o':'')+'"></i>'+(w?'Waiting on others':'Handled by Aurelia')+'</span><span>'+(w?(S.view==='continue'&&!S.outcome?6:5):32)+'</span></div>'+rows.filter(Boolean).map(function(r){return '<div class="qi" style="cursor:default"><div class="t" style="margin:0 0 4px">'+r[0]+'</div><div class="d">'+r[1]+'</div></div>'}).join('')+'<p class="foot">'+(w?'The rest are in other stays and need nothing from you.':'32 stays are on track. Nothing needs you there.')+'</p>',[{o:1,l:'Close',arrow:false}])}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();if(e.key==='Tab'){var d=$('#drw');if(d&&d.classList.contains('on')){var f=[].slice.call(d.querySelectorAll('button,textarea,input,[href]')).filter(function(x){return !x.disabled&&x.offsetParent});if(!f.length)return;var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}}}});
 var LOGO_L=document.getElementById('logo').src,LOGO_D=null;
@@ -768,7 +779,7 @@ function gPrice(){return S.sc==='s6'?['€1,550','€550']:['€1,400','€400']
 function gScreen(){
  var sent=S.view==='continue',oc=S.outcome,t=gTime(),P=gPrice()[0],O=gPrice()[1],gs=S.gs||'msg',tab=S.gtab||(sent?'msg':'stay'),pend=sent&&!oc;
  var body='',foot='',back='',tst=S.gtoast?'<div class="gtoast" role="status">'+S.gtoast+'</div>':'';
- function rows(cruise){return [['Friday · Airport transfer','','c'],['Saturday · Dinner','','c'],['Spa treatment','Being arranged. Camille will tell you when it is set.','o'],['Sunday · Sunset cruise',cruise[0],cruise[1]]].map(function(r){var lb=r[2]==='o'?'Arranging':r[2]==='p'?'Your choice':'Confirmed';return '<div class="gr"><div><b>'+r[0]+'</b>'+(r[1]?'<small>'+r[1]+'</small>':'')+'</div><span class="st"><i class="dot '+(r[2]==='o'?'o':r[2]==='p'?'a':'')+'"></i>'+lb+'</span></div>'}).join('')}
+ function rows(cruise){var spa=S.spaDone?['Confirmed · Saturday 11:00.','','c']:['Being arranged. Camille will tell you when it is set.','','o'];return [['Friday · Airport transfer','','c'],['Saturday · Dinner','','c'],['Spa treatment',spa[0],spa[2]],['Sunday · Sunset cruise',cruise[0],cruise[1]]].map(function(r){var lb=r[2]==='o'?'Arranging':r[2]==='p'?'Your choice':'Confirmed';return '<div class="gr"><div><b>'+r[0]+'</b>'+(r[1]?'<small>'+r[1]+'</small>':'')+'</div><span class="st"><i class="dot '+(r[2]==='o'?'o':r[2]==='p'?'a':'')+'"></i>'+lb+'</span></div>'}).join('')}
  var msgBtn='<button class="btn o" data-g="msgc">Message Camille <span>→</span></button>';
  var done=oc==='auth'||oc==='shared';
  if(tab==='stay'){
@@ -781,7 +792,7 @@ function gScreen(){
   foot='<button class="btn" data-g="sendq">Send <span>→</span></button>';
  }else if(done){
   var pr=oc==='auth'?P:'€700',nm=oc==='auth'?'private':'shared';
-  body='<span class="tag">'+CHK+'Booked</span><h2 class="gh" style="margin-top:14px">Your '+nm+' cruise is booked.</h2><p class="gs">Confirmed at '+t+'. '+(oc==='auth'?pr+' authorized. ':'')+'We look forward to welcoming you on Friday.</p>'+tst;
+  body='<span class="tag">'+CHK+'Booked</span><h2 class="gh" style="margin-top:14px">Your '+nm+' cruise is booked.</h2><p class="gs">Confirmed at '+t+'. '+(oc==='auth'?pr+' authorized. ':'')+(S.spaDone?'Your spa is set for Saturday at 11:00. ':'')+'We look forward to welcoming you on Friday.</p>'+tst;
   foot='<button class="btn o" data-g="tostay">View your stay <span>→</span></button>'+msgBtn;
  }else if(oc==='else'){
   body='<span class="tag">'+CHK+'Sent</span><h2 class="gh" style="margin-top:14px">Your question is with Camille.</h2><p class="gs">She will reply here. Nothing is booked yet.</p>'+(S.guestQ?'<div class="gopt" style="margin-top:16px"><div class="gs" style="margin-bottom:4px">You asked</div><div class="gtx">“'+esc(S.guestQ)+'”</div></div>':'')+tst;

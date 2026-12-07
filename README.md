@@ -73,6 +73,7 @@ The floating dock is your remote control:
 - **Scenario menu** (`Main flow ▾`) — branch without breaking the illusion:
 
   - **Guest replies** — authorize €1,400, pick €700, or ask something else  
+  - **Provider replies** — spa confirms (cruise still pending, or spa + cruise both booked)  
   - **Inconveniences** — no reply, hotel covers overage, provider releases the cruise, spa clash  
   - **States** — empty queue, Aurelia working, hold expired, stale draft, offline send  
 
